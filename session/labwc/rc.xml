@@ -7,7 +7,13 @@
     </keybind>
   </keyboard>
 
-  <!-- HOME requests fullscreen through Qt; do not toggle it again here. -->
+  <windowRules>
+    <!-- Only the Switch Linux HOME window starts fullscreen. -->
+    <windowRule title="Switch Linux — HOME">
+      <action name="ToggleFullscreen" />
+    </windowRule>
+  </windowRules>
+
   <theme>
     <keepBorder>no</keepBorder>
   </theme>
