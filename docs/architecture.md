@@ -2,55 +2,59 @@
 
 ## Product definition
 
-Switch Linux is a fullscreen Linux shell whose primary reference is the classic Nintendo Switch (2017). It is not a desktop theme. The interface should reproduce the console's HOME structure, system menus, and interaction model, adapting only where PC hardware or Linux requires it.
+Switch Linux is a **complete Linux desktop environment** designed to reproduce the classic Nintendo Switch (2017) experience. It is not a launcher, desktop theme, dock, or application running on top of the user's current desktop.
+
+HOME is the desktop shell. Application launching, foreground/background lifecycle, fullscreen presentation, app switching, quick settings, system settings, notifications, and session behavior belong to Switch Linux as one coherent environment.
+
+The Nintendo Switch is the product reference. Linux-specific differences are adaptations required by PC hardware, application compatibility, and system services—not a reason to turn the project into a conventional desktop.
+
+## Desktop architecture
+
+A complete desktop environment needs more than a fullscreen Qt window. The project is divided into these layers:
+
+1. **Desktop shell UI (Qt 6 / Qt Quick QML):** HOME, software carousel, app switcher, quick menu, settings, profiles, notifications, themes, and transitions.
+2. **Desktop/session services (C++):** application catalogue and launch lifecycle, focus/navigation, settings persistence, profile/session coordination, and system-service interfaces.
+3. **Window-management and compositor layer:** owns fullscreen presentation, one-visible-app behavior, focus, workspace/session transitions, HOME key handling, and app background lifecycle. This is a required project layer, not a configuration patch to the user's existing desktop.
+4. **Linux system integrations:** desktop-entry discovery, audio, NetworkManager, Bluetooth, notifications, storage, power, user sessions, and graphics/input. Each integration must be capability-checked and fail safely.
+
+The initial Qt HOME prototype is a development milestone only. It does not by itself constitute the desktop environment. The window-management/compositor technology must be evaluated and implemented as a dedicated milestone before Switch Linux can be called a functional desktop.
+
+## Relationship with the user's existing system
+
+- Existing Arch Linux installation remains the development platform.
+- Niri and Noctalia must remain installed and untouched as a fallback.
+- **Do not edit, append to, replace, reload, or otherwise modify Niri configuration.**
+- Do not add Niri-specific keybinds, window rules, scripts, or installation steps as a requirement for Switch Linux.
+- Do not make Switch Linux depend on the user manually configuring Niri.
+- Develop and test Switch Linux as an independent desktop/session, selectable only after a safe, reversible session implementation exists.
+- Until then, run the current HOME prototype only for visual and interaction tests; be explicit that it is not yet the desktop session.
 
 ## Initial technical direction
 
-The first implementation uses **Qt 6 / Qt Quick (QML)**.
+The shell UI uses Qt 6 / Qt Quick QML with C++ logic. This is suitable for a responsive, animated console-style interface, but it is not a compositor. The compositor/window-management layer remains a separate architectural requirement and must be selected based on Wayland compatibility, maintainability, resource use, and the ability to deliver the agreed console behavior.
 
-Reasons:
-- QML is suited to animated, responsive, controller-like interfaces.
-- Qt Quick can render a fullscreen Wayland window without introducing a browser runtime.
-- C++ can be added behind the interface for system integration when needed.
-- The first prototype can remain small and independent from the existing desktop session.
-
-This is an initial implementation direction, not a commitment to build a custom Wayland compositor immediately.
-
-## Layers
-
-1. **Shell UI (Qt Quick / QML):** HOME, navigation, quick menu, settings screens, themes, and transitions.
-2. **Shell logic (C++):** application model, focus/navigation state, settings persistence, and controlled service interfaces.
-3. **Linux integrations:** desktop-entry discovery, NetworkManager, Bluetooth/audio, notifications, storage, power, and user-session services. Each integration must be capability-checked and fail safely.
-4. **Session/compositor integration (later):** global HOME shortcut, fullscreen app handoff, and background application lifecycle. This must be developed without replacing or modifying the user's existing Niri setup.
+Do not assume that embedding independent Wayland applications inside a Qt window is the solution. Native applications should be managed by the desktop session and compositor, not treated as arbitrary tabs inside HOME.
 
 ## HOME prototype contract
 
-The first screen should:
-- Open fullscreen, while remaining an ordinary process that can be closed during testing.
-- Adapt its spacing and tile sizes to the available screen dimensions.
-- Present a horizontally scrolling row of software tiles.
-- Keep the selected tile centered where possible.
-- Animate row movement smoothly.
-- Support arrow-key navigation, Enter to activate/select, and Escape to go back.
-- Provide a light Switch-like theme and an azabache-dark theme.
-- Show placeholder destinations in the lower bar without pretending that unimplemented services already work.
+- Fullscreen Switch-like HOME, responsive to PC screen sizes.
+- Horizontal software row with centered selection and smooth scrolling.
+- Real installed application entries and their icons.
+- Filters for all entries, applications, and games.
+- Arrow-key navigation; Enter confirms; Escape goes back.
+- Light and azabache-dark themes.
+- The selected tile uses orange in the light theme and crimson/burgundy in the dark theme.
+- The current prototype remains an ordinary test process until a separate desktop session exists.
 
-The selected tile uses orange in the light theme and crimson/burgundy in the dark theme. The indicator's placement and proportions should remain consistent between themes.
+## Target desktop behavior
 
-## Input model
-
-Initial prototype:
-- Left / Right: move through the software row.
-- Up / Down: move focus between the software row and lower navigation.
-- Enter: activate the focused item (placeholder action until application launching is implemented).
-- Escape: return focus to the software row.
-
-Target shell behavior:
-- Super: HOME.
-- Hold Super: quick menu.
-- Super+C: request normal application closure.
-
-Global Super handling is not implemented in the standalone prototype. Wayland compositors may reserve the key; it must be integrated and tested later rather than simulated with an unreliable application-level shortcut.
+- Only one application visible at a time, fullscreen.
+- Multiple applications may remain running in the background, subject to memory limits.
+- HOME returns to the shell without terminating the previous application.
+- A fullscreen app switcher moves between running applications.
+- Super is the HOME control; holding Super opens the quick menu; Super+C requests normal application closure.
+- Quick menu appears as an integrated part of the desktop experience and returns to the same app/state when closed.
+- No floating windows or picture-in-picture.
 
 ## Linux integration rules
 
@@ -68,17 +72,16 @@ Global Super handling is not implemented in the standalone prototype. Wayland co
 
 - Never overwrite Niri configuration or remove the current desktop environment.
 - Do not install Switch Linux as the login session during prototype development.
-- Test in a separate session and provide a clear way to exit.
+- Build and test an independent session with a clear rollback path before making it selectable.
 - Avoid privileged operations in the shell UI. Use narrow, documented service interfaces when elevated privileges are unavoidable.
 - Do not run destructive file operations as part of discovery, indexing, or migration.
 - Account for the target laptop's constrained memory and storage; avoid unnecessary resident services.
 
 ## Decisions still open
 
-Implementation details may be selected as development progresses, provided they do not contradict the project overview:
-- Desktop-entry filtering and launch behavior.
-- Persistent settings format.
-- Exact system-service interfaces.
-- How to launch and foreground applications under the selected compositor.
-- How to expose a separate test session safely.
+- Selection and implementation strategy for the compositor/window-management layer.
+- Session startup, login-manager integration, and rollback strategy.
+- Application lifecycle and fullscreen handoff across Wayland/XWayland applications.
+- Global HOME/quick-menu input handling without modifying Niri.
+- Persistent settings format and system-service interfaces.
 - Packaging and installation method.
