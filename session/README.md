@@ -34,8 +34,8 @@ La configuración de prueba está dentro del repositorio, en `session/labwc/`; n
 
 - HOME se inicia como cliente de la sesión Labwc.
 - Las ventanas normales de aplicaciones se solicitan en pantalla completa.
-- `Super+C` solicita el cierre normal de la aplicación enfocada. La regla comprueba el título de HOME y evita cerrar el shell/la sesión.
-- `Super+Tab` y `Super+Shift+Tab` usan temporalmente el selector de ventanas integrado de Labwc. Es un puente de desarrollo, no el selector visual definitivo de Nintendo Switch.
+- `Super+C` solicita el cierre normal de la aplicación enfocada. La regla comprueba el título `Switch Linux — HOME` y evita cerrar el shell/la sesión.
+- `Alt+Tab` y `Alt+Shift+Tab` usan temporalmente el selector de ventanas integrado de Labwc. Se usan Alt en la prueba anidada porque el compositor anfitrión Niri puede interceptar combinaciones con Super antes de que lleguen a Labwc. En la sesión independiente definitiva se podrá reservar Super para Switch Linux.
 - `Ctrl+Alt+Shift+Escape` cierra la sesión Labwc de prueba.
 - Al cerrar HOME, Labwc termina también por usar su opción de cliente de sesión.
 
