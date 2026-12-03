@@ -1,30 +1,30 @@
 # Switch Linux
 
-A Linux shell inspired by the **classic Nintendo Switch (2017)** experience. The console is the reference: layout, navigation, and behavior should stay faithful wherever Linux and PC hardware allow it.
+A Linux desktop environment inspired by the **classic Nintendo Switch (2017)** experience. The console is the reference: layout, navigation, and behavior should stay faithful wherever Linux and PC hardware allow it.
 
-> This repository is an early development project. The current HOME screen is a visual and interaction prototype, not a replacement desktop or a complete system shell.
+> This repository is an early development project. The HOME interface is a working prototype. A separate Wayland session test now exists, but Switch Linux is not yet a complete desktop environment.
 
 ## Project principles
 
 - Reproduce the classic Switch experience; do not turn this into a conventional desktop environment.
 - Fullscreen interface, one foreground application at a time, with background apps managed carefully.
 - Keyboard-first during initial development. Arrow keys navigate, Enter confirms, Escape goes back.
-- Super is intended to act as HOME; the exact global shortcut will depend on compositor integration.
-- Keep the existing Arch Linux installation and Niri configuration untouched.
+- Super is intended to act as HOME; the global behavior will be implemented at session/compositor level.
+- Keep the existing Arch Linux installation and Niri/Noctalia configuration untouched.
 - Develop incrementally and test in a separate session before considering daily use.
 - Keep resource use modest for PCs with limited RAM.
 
 ## Current status
 
-- [x] Repository initialized.
-- [x] Initial architecture and development boundaries documented.
-- [x] First fullscreen HOME prototype created with responsive layout and keyboard navigation.
-- [ ] Build and runtime validation on the target Arch Linux machine.
-- [x] Discover installed graphical applications from XDG desktop entries and launch them through GIO.
-- [ ] Add the Switch-like quick menu and settings shell.
-- [ ] Integrate Linux services and session management.
+- [x] HOME prototype with responsive layout, keyboard navigation, themes, real app discovery, launching, and Todo/Aplicaciones/Juegos filters.
+- [x] User confirmed the HOME prototype and filters work on Arch.
+- [x] Added a reversible Labwc-based Wayland session test, with configuration stored inside this repository.
+- [ ] User validation of the nested independent-session test.
+- [ ] Implement HOME return, background-app lifecycle, and the Switch-like app switcher.
+- [ ] Implement the integrated quick menu and settings shell.
+- [ ] Integrate Linux system services and prepare a safely selectable session.
 
-## Prototype: HOME
+## HOME prototype
 
 The shell is written in Qt 6 / QML with a small C++ application model. It includes:
 - Switch-inspired light and azabache-dark themes.
@@ -32,41 +32,72 @@ The shell is written in Qt 6 / QML with a small C++ application model. It includ
 - A responsive fullscreen layout.
 - A lower system bar with profile and shell destinations.
 - Keyboard navigation with arrow keys, Enter to launch, and Escape.
+- Todo, Aplicaciones, and Juegos filters; game classification currently uses the Game category in desktop entries.
 
-The HOME row now reads graphical applications from XDG desktop-entry files and launches them through GIO. HOME also offers Todo, Aplicaciones, and Juegos filters; game classification currently uses the `Game` category in desktop entries. Game-folder discovery, favorites, custom ordering, and session integration are still pending.
+The HOME row reads graphical applications from XDG desktop-entry files and launches them through GIO. Game-folder discovery, favorites, custom ordering, and session integration are still pending.
+
+## Independent session test
+
+The project now includes a first session harness using Labwc as a provisional Wayland compositor. It is deliberately separate from Niri and uses configuration files stored in the repository under session/labwc/.
+
+Install Labwc:
+
+~~~sh
+sudo pacman -S --needed labwc
+~~~
+
+Build the project:
+
+~~~sh
+cmake --build build
+~~~
+
+From a terminal inside the existing Wayland session, start the nested test:
+
+~~~sh
+sh scripts/run-session
+~~~
+
+This should open a separate Labwc session window. HOME and applications launched from it should be managed by Labwc rather than Niri. Normal application windows are requested fullscreen. Exit the test session with Ctrl+Alt+Shift+Escape.
+
+This is a development test only. It does not yet provide the HOME return flow, app switcher, quick menu, or final application lifecycle. Do not register it as the login session or replace the current desktop.
 
 ## Build on Arch Linux
 
 Install the build tools and Qt 6 modules:
 
-```sh
+~~~sh
 sudo pacman -S --needed base-devel cmake ninja qt6-base qt6-declarative
-```
+~~~
 
 Build:
 
-```sh
+~~~sh
 cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
 cmake --build build
-```
+~~~
 
-Run the prototype:
+Run the HOME prototype directly (without the separate compositor):
 
-```sh
+~~~sh
 ./build/switch-linux
-```
-
-The prototype opens fullscreen. To close it, use the window manager's normal application-termination shortcut or switch to a terminal and stop the process. Do not configure it as the login session yet.
+~~~
 
 ## Repository layout
 
-```text
+~~~text
 .
 ├── docs/
 │   ├── architecture.md
 │   └── roadmap.md
 ├── qml/
 │   └── Main.qml
+├── scripts/
+│   └── run-session
+├── session/
+│   ├── README.md
+│   └── labwc/
+│       └── rc.xml
 ├── src/
 │   ├── ApplicationModel.cpp
 │   ├── ApplicationModel.h
@@ -75,13 +106,10 @@ The prototype opens fullscreen. To close it, use the window manager's normal app
 │   └── main.cpp
 ├── CMakeLists.txt
 └── README.md
-```
+~~~
 
 ## Scope boundaries
 
 The project does not include parental controls, NFC/amiibo emulation, or unrelated desktop conveniences. It must not overwrite Niri, Noctalia, or their configuration during development.
 
-See [Architecture](docs/architecture.md) and [Roadmap](docs/roadmap.md) for implementation boundaries and next steps.
-
-
-HOME filters: Todo, Aplicaciones y Juegos. Game detection currently relies on the `Game` category in each `.desktop` entry; a separate user-selected games folder remains a later milestone.
+See Architecture, Roadmap, and the session test notes for implementation boundaries.
