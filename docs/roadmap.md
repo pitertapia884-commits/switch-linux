@@ -37,7 +37,7 @@ A milestone is complete only after its acceptance checks pass on the target Arch
 - [ ] Launch native Wayland and XWayland applications as managed fullscreen foreground apps.
 - [ ] Return to HOME without closing the previous app.
 - [x] Add a guarded Super+C normal-close request in the Labwc test config (HOME is protected).
-- [x] Add temporary Super+Tab / Super+Shift+Tab window cycling through Labwc's built-in switcher.
+- [x] Add temporary Alt+Tab / Alt+Shift+Tab window cycling for nested Labwc tests; Super can be intercepted by the host compositor.
 - [ ] Replace the temporary window switcher with the custom Switch-like app switcher.
 - [ ] Add a fullscreen Switch-like app switcher and restore app focus/state where supported.
 - [ ] Implement short Super press to return to HOME and sustained Super press to open the quick menu; this needs session-level press/hold detection and Wayland focus coordination.
