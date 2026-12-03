@@ -65,10 +65,7 @@ Window {
             statusText.text = softwareModel.get(selectedIndex).title + " — prototipo: acción aún no implementada"
         } else {
             var destination = destinationModel.get(selectedDestination).title
-            if (destination === "Configuración") {
-                darkTheme = !darkTheme
-                statusText.text = "Tema cambiado"
-            } else if (destination === "Suspender") {
+            if (destination === "Suspender") {
                 statusText.text = "La suspensión manual se integrará en una etapa posterior"
             } else {
                 statusText.text = destination + " — destino pendiente de implementación"
@@ -76,8 +73,13 @@ Window {
         }
     }
 
-    Keys.priority: Keys.BeforeItem
-    Keys.onPressed: function(event) {
+    FocusScope {
+        id: keyScope
+        anchors.fill: parent
+        focus: true
+
+        Keys.priority: Keys.BeforeItem
+        Keys.onPressed: function(event) {
         if (event.key === Qt.Key_Left) {
             if (focusedArea === 0) moveSoftware(-1)
             else moveDestination(-1)
@@ -102,6 +104,7 @@ Window {
         } else if (event.key === Qt.Key_F10) {
             darkTheme = !darkTheme
             event.accepted = true
+            }
         }
     }
 
@@ -378,7 +381,7 @@ Window {
             Layout.topMargin: 14
 
             Text {
-                text: "← →  Navegar     ↑ ↓  Cambiar sección     Enter  Aceptar     Esc  Volver"
+                text: "← →  Navegar     ↑ ↓  Sección     Enter  Aceptar     Esc  Volver     F10  Tema"
                 color: palette.muted
                 font.pixelSize: 11
             }
@@ -394,5 +397,5 @@ Window {
         }
     }
 
-    Component.onCompleted: forceActiveFocus()
+    Component.onCompleted: keyScope.forceActiveFocus()
 }
