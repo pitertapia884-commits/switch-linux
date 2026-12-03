@@ -13,6 +13,7 @@ Window {
     property bool darkTheme: true
     property int selectedIndex: 0
     property int selectedSystemIndex: -1
+    property bool filterFocus: false
 
     QtObject {
         id: palette
@@ -39,6 +40,15 @@ Window {
         if (applicationsModel.count === 0) return
         selectedIndex = Math.max(0, Math.min(applicationsModel.count - 1, selectedIndex + delta))
         selectedSystemIndex = -1
+        filterFocus = false
+    }
+
+    function changeFilter(delta) {
+        const next = (applicationsModel.filterMode + delta + 3) % 3
+        applicationsModel.setFilterMode(next)
+        selectedIndex = 0
+        selectedSystemIndex = -1
+        filterFocus = true
     }
 
     function moveSystem(delta) {
@@ -61,20 +71,28 @@ Window {
         Keys.onPressed: function(event) {
             if (event.key === Qt.Key_Left) {
                 if (selectedSystemIndex >= 0) moveSystem(-1)
+                else if (filterFocus) changeFilter(-1)
                 else moveSoftware(-1)
                 event.accepted = true
             } else if (event.key === Qt.Key_Right) {
                 if (selectedSystemIndex >= 0) moveSystem(1)
+                else if (filterFocus) changeFilter(1)
                 else moveSoftware(1)
                 event.accepted = true
             } else if (event.key === Qt.Key_Up) {
                 selectedSystemIndex = -1
+                filterFocus = true
                 event.accepted = true
             } else if (event.key === Qt.Key_Down) {
-                selectedSystemIndex = 0
+                if (filterFocus) filterFocus = false
+                else selectedSystemIndex = 0
                 event.accepted = true
             } else if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter) {
-                activateSelection()
+                if (filterFocus) {
+                    filterFocus = false
+                } else {
+                    activateSelection()
+                }
                 event.accepted = true
             } else if (event.key === Qt.Key_Escape) {
                 selectedSystemIndex = -1
@@ -153,10 +171,57 @@ Window {
         anchors.leftMargin: Math.max(30, root.width * 0.045)
         anchors.top: topBar.bottom
         anchors.topMargin: root.height * 0.045
-        text: applicationsModel.count > 0 ? applicationsModel.nameAt(selectedIndex) : "Sin programas instalados"
+        text: "Programas"
         color: palette.accent
         font.pixelSize: Math.max(18, Math.min(24, root.width * 0.018))
         font.weight: Font.Medium
+    }
+
+
+    Row {
+        id: filterRow
+        anchors.right: parent.right
+        anchors.rightMargin: Math.max(30, root.width * 0.045)
+        anchors.verticalCenter: sectionLabel.verticalCenter
+        spacing: 8
+        Repeater {
+            model: [
+                { label: "Todo", mode: 0 },
+                { label: "Aplicaciones", mode: 1 },
+                { label: "Juegos", mode: 2 }
+            ]
+            delegate: Rectangle {
+                required property string label
+                required property int mode
+                width: filterText.implicitWidth + 26
+                height: 30
+                radius: 15
+                color: applicationsModel.filterMode === mode
+                       ? (root.darkTheme ? "#454545" : "#d2d2d2")
+                       : "transparent"
+                border.width: (applicationsModel.filterMode === mode || root.filterFocus) ? 1 : 0
+                border.color: applicationsModel.filterMode === mode && root.filterFocus
+                              ? palette.accent : palette.outline
+                Text {
+                    id: filterText
+                    anchors.centerIn: parent
+                    text: label
+                    color: palette.foreground
+                    font.pixelSize: 12
+                    font.weight: applicationsModel.filterMode === mode ? Font.DemiBold : Font.Normal
+                }
+                MouseArea {
+                    anchors.fill: parent
+                    onClicked: {
+                        applicationsModel.setFilterMode(mode)
+                        root.selectedIndex = 0
+                        root.selectedSystemIndex = -1
+                        root.filterFocus = true
+                        keyScope.forceActiveFocus()
+                    }
+                }
+            }
+        }
     }
 
     // Carrusel principal de software: la selección queda centrada.
