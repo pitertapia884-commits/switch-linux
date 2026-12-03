@@ -1,79 +1,74 @@
 # Development roadmap
 
-This roadmap is ordered by dependencies. A milestone is complete only after its acceptance checks pass on the target Arch Linux system.
+A milestone is complete only after its acceptance checks pass on the target Arch Linux system.
 
-## Milestone 0 — Repository and prototype
+## Milestone 0 — Repository and visual prototype
 
-- [x] Initialize repository.
-- [x] Document product boundaries and initial architecture.
+- [x] Initialize repository and document product boundaries.
 - [x] Create a standalone fullscreen HOME prototype.
-- [ ] Build with Qt 6 on the target machine.
-- [ ] Verify keyboard navigation, resizing, theme switching, and clean exit.
-- [ ] Record screenshots and runtime findings before expanding the UI.
+- [x] Discover installed applications through XDG desktop-entry files.
+- [x] Launch selected applications through GIO in the prototype.
+- [x] Add HOME filters for all entries, applications, and games.
+- [x] User confirmed the current prototype and filters work on Arch.
+- [ ] Continue visual comparison against the classic Switch HOME.
 
-**Exit criteria:** the prototype builds and runs as a normal application without changing the current desktop configuration.
+**Status:** the HOME prototype is a tested development application, not a complete desktop environment.
 
-## Milestone 1 — HOME shell
+## Milestone 1 — Desktop architecture and compositor strategy
 
-- [x] Replace demo tiles with a C++ model that discovers graphical applications from XDG desktop-entry directories.
-- [x] Read application names and icon metadata from system and user desktop-entry directories; filter hidden and non-application entries.
-- Add favorites, ordering, and hide/show preferences without uninstalling software.
-- [x] Launch selected applications through GIO's desktop-entry launcher.
-- [x] Add an empty state and launch-failure feedback in the HOME prototype.
+- [ ] Evaluate compositor/window-management approaches suitable for a dedicated Switch Linux session.
+- [ ] Define how native Wayland and XWayland applications are managed.
+- [ ] Define fullscreen-only, one-visible-app behavior and background lifecycle.
+- [ ] Design HOME, app-switcher, quick-menu, and app-return coordination.
+- [ ] Preserve Niri and Noctalia untouched as fallback; no Niri config edits, scripts, rules, binds, or reloads.
+- [ ] Document a separate-session test and rollback plan before implementing login integration.
 
-**Exit criteria:** HOME can display and launch installed applications without changing their files or package state.
+**Exit criteria:** a technically validated architecture for a standalone desktop session, independent of the user's existing Niri configuration.
 
-## Milestone 2 — Navigation and quick menu
+## Milestone 2 — Core desktop session
 
-- Add a consistent focus model for the software row and lower navigation.
-- Implement the right-anchored quick menu as part of the fullscreen shell UI.
-- Add manual brightness, volume, airplane mode, and manual sleep actions only where supported.
-- Preserve the foreground application's state when opening and closing the quick menu.
-- Integrate global HOME and hold-to-open behavior through a tested compositor/session mechanism.
+- [ ] Implement or integrate the selected compositor/window-management layer.
+- [ ] Start Switch Linux shell as the session's desktop shell.
+- [ ] Launch native applications as managed fullscreen foreground apps.
+- [ ] Return to HOME without closing the previous app.
+- [ ] Add a fullscreen app switcher and restore app focus/state where supported.
+- [ ] Implement HOME and quick-menu input handling at session level.
+- [ ] Validate behavior with Wayland and XWayland applications.
 
-**Exit criteria:** navigation and quick-menu behavior are predictable and do not rely on fragile global key grabs.
+**Exit criteria:** Switch Linux operates as an independent desktop session, not as a launcher running inside another desktop.
 
-## Milestone 3 — Settings foundation
+## Milestone 3 — HOME and system navigation
 
-- Add settings navigation and persistent per-user preferences.
-- Implement themes, internet status/configuration, Bluetooth audio, screen lock, notifications, and manual sleep.
-- Add user profile management through real Linux accounts with careful permission boundaries.
-- Show only capabilities supported by the current machine and services.
+- [ ] Favorites, ordering, and hide/show preferences.
+- [ ] Separate user-selected games library with custom names/icons/covers.
+- [ ] Integrated quick menu with manual brightness, volume, airplane mode, and manual sleep where supported.
+- [ ] Preserve the foreground app when opening and closing the quick menu.
 
-**Exit criteria:** settings changes are validated, persisted, and reversible.
+## Milestone 4 — Settings and system services
 
-## Milestone 4 — Library and data management
+- [ ] Settings navigation and persistent per-user preferences.
+- [ ] Themes, internet, Bluetooth audio, screen lock, notifications, and manual sleep.
+- [ ] User profile management through real Linux accounts with careful permission boundaries.
+- [ ] Capability checks for hardware-dependent features.
 
-- Add a separate user-selected games folder scanner.
-- Detect candidate launch targets without moving or modifying game files.
-- Support custom game names, icons, and cover art.
-- Add storage usage summaries, including the ten largest folders.
-- Add explicit capture export/deletion and save backup/restore where technically reliable.
-- Support moving software only when the installation method and destination make it safe.
+## Milestone 5 — Library and data management
 
-**Exit criteria:** library and storage operations are transparent, opt-in, and non-destructive.
+- [ ] Storage usage summaries, including the ten largest folders.
+- [ ] Explicit capture export/deletion and save backup/restore where technically reliable.
+- [ ] Move software only when installation method and destination make it safe.
 
-## Milestone 5 — Console experience
+## Milestone 6 — Console experience and release
 
-- Add Album/captures, notifications, sound and transition settings, accessibility, and a multimedia destination.
-- Add a software-store equivalent only after a safe, clear package-source model is designed.
-- Add update status and user-confirmed update handoff; do not silently run package operations.
-- Tune animations and layout against the classic Switch reference.
+- [ ] Album/captures, notifications, sound and transition settings, accessibility, and multimedia destination.
+- [ ] Software-store equivalent only after a safe package-source model is designed.
+- [ ] Update status and user-confirmed update handoff; no silent package operations.
+- [ ] Repeated session tests, memory-pressure tests, suspend/resume tests, and documented rollback.
+- [ ] Only after successful validation, offer Switch Linux as a separately selectable login session.
 
-**Exit criteria:** the core console-like experience is coherent without pretending Linux has Nintendo-exclusive online services.
+## Working rules
 
-## Milestone 6 — Session integration
-
-- Evaluate the safest way to run the shell as a separate session.
-- Preserve Niri and its configuration as a fallback.
-- Test suspend/resume, app switching, and memory pressure.
-- Only consider primary-session use after repeated successful tests and a documented rollback path.
-
-**Exit criteria:** a reversible, separately selectable session works reliably. No existing desktop configuration is overwritten.
-
-## Working rule
-
-Prefer small, reviewable commits. Each milestone should include build/run instructions and manual acceptance checks. Do not mark a feature complete merely because its UI exists; system behavior must be implemented and tested.
-
-
-- [x] Add HOME filters for all detected entries, applications only, and games only (games identified through the `Game` desktop-entry category).
+- Switch Linux is a desktop environment, not a launcher.
+- Never modify the user's Niri or Noctalia configuration.
+- Prefer small, reviewable commits.
+- Test on the target Arch system before marking behavior complete.
+- Never confuse a UI mockup with a working system integration.
