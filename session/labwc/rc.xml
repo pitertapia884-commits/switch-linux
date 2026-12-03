@@ -7,13 +7,7 @@
     </keybind>
   </keyboard>
 
-  <windowRules>
-    <!-- Normal application windows are presented fullscreen in this test session. -->
-    <windowRule identifier="*" type="normal">
-      <action name="ToggleFullscreen" />
-    </windowRule>
-  </windowRules>
-
+  <!-- HOME requests fullscreen through Qt; do not toggle it again here. -->
   <theme>
     <keepBorder>no</keepBorder>
   </theme>
