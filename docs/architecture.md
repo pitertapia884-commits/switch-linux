@@ -97,6 +97,6 @@ These target behaviors are not yet implemented by the Labwc harness. In particul
 - Whether Labwc is suitable as the long-term compositor base after user testing.
 - HOME return, quick-menu overlay, and app-switcher coordination with the compositor.
 - Application lifecycle and fullscreen handoff across Wayland/XWayland applications.
-- Global HOME/quick-menu input handling at session level.
+- Global HOME/quick-menu input handling at session level, including reliable short-press versus hold detection.
 - Persistent settings format and system-service interfaces.
 - Packaging and installation method.
