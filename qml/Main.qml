@@ -296,6 +296,7 @@ Window {
                         onClicked: {
                             root.selectedIndex = index
                             root.selectedSystemIndex = -1
+                            root.filterFocus = false
                             keyScope.forceActiveFocus()
                         }
                     }
@@ -440,6 +441,7 @@ Window {
                     anchors.fill: parent
                     onClicked: {
                         root.selectedSystemIndex = index
+                        root.filterFocus = false
                         root.activateSelection()
                         keyScope.forceActiveFocus()
                     }
