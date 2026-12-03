@@ -271,7 +271,7 @@ Window {
                     height: width
                     radius: width / 2
                     anchors.horizontalCenter: parent.horizontalCenter
-                    color: root.selectedSystemIndex === index ? "#626262" : palette.circle
+                    color: root.selectedSystemIndex === index ? "#626262" : (index >= 4 ? "#666666" : palette.circle)
                     border.width: root.selectedSystemIndex === index ? 3 : 1
                     border.color: root.selectedSystemIndex === index ? palette.accent : palette.outline
 
