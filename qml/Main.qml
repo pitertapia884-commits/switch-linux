@@ -461,5 +461,8 @@ Window {
         font.pixelSize: 11
     }
 
-    Component.onCompleted: keyScope.forceActiveFocus()
+    Component.onCompleted: Qt.callLater(function() {
+        root.showFullScreen()
+        keyScope.forceActiveFocus()
+    })
 }
