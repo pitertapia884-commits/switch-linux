@@ -1,0 +1,28 @@
+#!/bin/sh
+set -eu
+
+ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+APP="$ROOT/build/switch-linux"
+CONFIG="$ROOT/session/labwc"
+
+if ! command -v labwc >/dev/null 2>&1; then
+    printf '%s\n' "Switch Linux: no se encontró Labwc."         "Instálalo con: sudo pacman -S --needed labwc" >&2
+    exit 127
+fi
+
+if [ ! -x "$APP" ]; then
+    printf '%s\n' "No se encontró el ejecutable: $APP"         "Compila primero con: cmake --build build" >&2
+    exit 1
+fi
+
+if [ ! -f "$CONFIG/rc.xml" ]; then
+    printf '%s\n' "No se encontró la configuración de prueba: $CONFIG/rc.xml" >&2
+    exit 1
+fi
+
+printf '%s\n' "Iniciando Switch Linux en una sesión Labwc independiente."     "Salida de emergencia: Ctrl+Alt+Shift+Escape."     "Niri y Noctalia no se modifican."
+
+exec labwc \
+    --config-dir "$CONFIG" \
+    --title "Switch Linux — sesión de prueba" \
+    --session "$APP"
