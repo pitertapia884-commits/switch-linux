@@ -5,6 +5,26 @@
     <keybind key="C-A-S-Escape">
       <action name="Exit" />
     </keybind>
+
+    <!-- Super+C requests a normal close, but must never close HOME/session. -->
+    <keybind key="W-c">
+      <action name="If">
+        <query>
+          <title>Switch Linux — HOME</title>
+        </query>
+        <else>
+          <action name="Close" />
+        </else>
+      </action>
+    </keybind>
+
+    <!-- Temporary compositor-provided app switcher; replace with the Switch UI later. -->
+    <keybind key="W-Tab">
+      <action name="NextWindow" />
+    </keybind>
+    <keybind key="W-S-Tab">
+      <action name="PreviousWindow" />
+    </keybind>
   </keyboard>
 
   <windowRules>
