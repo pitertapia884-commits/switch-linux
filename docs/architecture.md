@@ -14,10 +14,29 @@ A complete desktop environment needs more than a fullscreen Qt window. The proje
 
 1. **Desktop shell UI (Qt 6 / Qt Quick QML):** HOME, software carousel, app switcher, quick menu, settings, profiles, notifications, themes, and transitions.
 2. **Desktop/session services (C++):** application catalogue and launch lifecycle, focus/navigation, settings persistence, profile/session coordination, and system-service interfaces.
-3. **Window-management and compositor layer:** owns fullscreen presentation, one-visible-app behavior, focus, workspace/session transitions, HOME key handling, and app background lifecycle. This is a required project layer, not a configuration patch to the user's existing desktop.
+3. **Compositor and window-management layer:** owns fullscreen presentation, one-visible-app behavior, focus, session transitions, HOME key handling, and application lifecycle coordination.
 4. **Linux system integrations:** desktop-entry discovery, audio, NetworkManager, Bluetooth, notifications, storage, power, user sessions, and graphics/input. Each integration must be capability-checked and fail safely.
 
-The initial Qt HOME prototype is a development milestone only. It does not by itself constitute the desktop environment. The window-management/compositor technology must be evaluated and implemented as a dedicated milestone before Switch Linux can be called a functional desktop.
+The initial Qt HOME prototype is a development milestone only. It does not by itself constitute the desktop environment.
+
+## Provisional compositor strategy — Labwc session harness
+
+Labwc is the first compositor candidate used to validate a dedicated session without writing a compositor from scratch immediately.
+
+Reasons for the initial test:
+- It is a Wayland compositor based on wlroots and can run nested inside an existing Wayland session, so the first test does not require logging out.
+- It supports an explicit configuration directory (-C), allowing Switch Linux to keep its test configuration inside the repository instead of writing to the user's ~/.config/labwc.
+- Its session-client option (-S) ties the compositor lifetime to the HOME process.
+- Its window rules can request fullscreen for normal application windows.
+
+This is a **provisional integration choice**, not a claim that Labwc already implements the final Switch behavior or that it has passed testing on the target laptop. The user must validate the nested test before the project treats this direction as accepted. If Labwc cannot support the required HOME/app lifecycle cleanly, the compositor strategy will be revisited.
+
+The first harness is intentionally narrow:
+- Launch Labwc with the repository's session/labwc/rc.xml.
+- Start the existing Qt HOME as the session client.
+- Request fullscreen for normal application windows.
+- Provide a development-only emergency exit with Ctrl+Alt+Shift+Escape.
+- Do not create a login-manager entry or change the default session.
 
 ## Relationship with the user's existing system
 
@@ -26,14 +45,8 @@ The initial Qt HOME prototype is a development milestone only. It does not by it
 - **Do not edit, append to, replace, reload, or otherwise modify Niri configuration.**
 - Do not add Niri-specific keybinds, window rules, scripts, or installation steps as a requirement for Switch Linux.
 - Do not make Switch Linux depend on the user manually configuring Niri.
-- Develop and test Switch Linux as an independent desktop/session, selectable only after a safe, reversible session implementation exists.
-- Until then, run the current HOME prototype only for visual and interaction tests; be explicit that it is not yet the desktop session.
-
-## Initial technical direction
-
-The shell UI uses Qt 6 / Qt Quick QML with C++ logic. This is suitable for a responsive, animated console-style interface, but it is not a compositor. The compositor/window-management layer remains a separate architectural requirement and must be selected based on Wayland compatibility, maintainability, resource use, and the ability to deliver the agreed console behavior.
-
-Do not assume that embedding independent Wayland applications inside a Qt window is the solution. Native applications should be managed by the desktop session and compositor, not treated as arbitrary tabs inside HOME.
+- The Labwc test configuration lives in the repository and is passed explicitly to Labwc.
+- Do not install Switch Linux as the login session until the separate session and rollback path have been validated.
 
 ## HOME prototype contract
 
@@ -44,7 +57,7 @@ Do not assume that embedding independent Wayland applications inside a Qt window
 - Arrow-key navigation; Enter confirms; Escape goes back.
 - Light and azabache-dark themes.
 - The selected tile uses orange in the light theme and crimson/burgundy in the dark theme.
-- The current prototype remains an ordinary test process until a separate desktop session exists.
+- The current prototype remains an ordinary test process until session integration is validated.
 
 ## Target desktop behavior
 
@@ -55,6 +68,8 @@ Do not assume that embedding independent Wayland applications inside a Qt window
 - Super is the HOME control; holding Super opens the quick menu; Super+C requests normal application closure.
 - Quick menu appears as an integrated part of the desktop experience and returns to the same app/state when closed.
 - No floating windows or picture-in-picture.
+
+These target behaviors are not yet implemented by the Labwc harness. In particular, the current harness does not yet provide a HOME return action, Switch-style app switcher, or integrated quick menu.
 
 ## Linux integration rules
 
@@ -79,9 +94,9 @@ Do not assume that embedding independent Wayland applications inside a Qt window
 
 ## Decisions still open
 
-- Selection and implementation strategy for the compositor/window-management layer.
-- Session startup, login-manager integration, and rollback strategy.
+- Whether Labwc is suitable as the long-term compositor base after user testing.
+- HOME return, quick-menu overlay, and app-switcher coordination with the compositor.
 - Application lifecycle and fullscreen handoff across Wayland/XWayland applications.
-- Global HOME/quick-menu input handling without modifying Niri.
+- Global HOME/quick-menu input handling at session level.
 - Persistent settings format and system-service interfaces.
 - Packaging and installation method.
