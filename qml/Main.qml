@@ -289,6 +289,74 @@ Window {
                         color: "#ffffff"
                         font.pixelSize: parent.width * 0.43
                         font.bold: true
+                        visible: index < 4
+                    }
+
+                    // Iconos dibujados en QML: no dependen de glifos Unicode instalados.
+                    Canvas {
+                        anchors.centerIn: parent
+                        width: parent.width * 0.58
+                        height: width
+                        visible: index >= 4
+
+                        onPaint: {
+                            const ctx = getContext("2d")
+                            ctx.clearRect(0, 0, width, height)
+                            ctx.strokeStyle = "#ffffff"
+                            ctx.fillStyle = "#ffffff"
+                            ctx.lineWidth = 2.4
+                            ctx.lineCap = "round"
+                            ctx.lineJoin = "round"
+
+                            if (index === 4) {
+                                // Mando: contorno, cruceta y botones.
+                                ctx.beginPath()
+                                ctx.moveTo(8, 12)
+                                ctx.bezierCurveTo(5, 12, 4, 17, 3, 23)
+                                ctx.bezierCurveTo(2, 28, 6, 29, 9, 25)
+                                ctx.lineTo(12, 22)
+                                ctx.lineTo(22, 22)
+                                ctx.lineTo(25, 25)
+                                ctx.bezierCurveTo(28, 29, 32, 28, 31, 23)
+                                ctx.bezierCurveTo(30, 17, 29, 12, 26, 12)
+                                ctx.closePath()
+                                ctx.stroke()
+                                ctx.beginPath()
+                                ctx.moveTo(8, 15); ctx.lineTo(8, 21)
+                                ctx.moveTo(5, 18); ctx.lineTo(11, 18)
+                                ctx.stroke()
+                                ctx.beginPath()
+                                ctx.arc(23, 16, 1.5, 0, Math.PI * 2)
+                                ctx.arc(27, 20, 1.5, 0, Math.PI * 2)
+                                ctx.fill()
+                            } else if (index === 5) {
+                                // Engranaje simplificado.
+                                ctx.save()
+                                ctx.translate(17, 17)
+                                for (let i = 0; i < 8; i++) {
+                                    ctx.save()
+                                    ctx.rotate(i * Math.PI / 4)
+                                    ctx.fillRect(-2, -15, 4, 6)
+                                    ctx.restore()
+                                }
+                                ctx.beginPath()
+                                ctx.arc(0, 0, 10, 0, Math.PI * 2)
+                                ctx.stroke()
+                                ctx.beginPath()
+                                ctx.arc(0, 0, 3.5, 0, Math.PI * 2)
+                                ctx.stroke()
+                                ctx.restore()
+                            } else if (index === 6) {
+                                // Símbolo de encendido.
+                                ctx.beginPath()
+                                ctx.arc(17, 19, 11, Math.PI * 0.25, Math.PI * 1.75, false)
+                                ctx.stroke()
+                                ctx.beginPath()
+                                ctx.moveTo(17, 3)
+                                ctx.lineTo(17, 17)
+                                ctx.stroke()
+                            }
+                        }
                     }
 
                     Rectangle {
