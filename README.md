@@ -20,7 +20,7 @@ A Linux desktop environment inspired by the **classic Nintendo Switch (2017)** e
 - [x] User confirmed the HOME prototype and filters work on Arch.
 - [x] Added a reversible Labwc-based Wayland session test, with configuration stored inside this repository.
 - [ ] User validation of the nested independent-session test.
-- [x] Add guarded Super+C normal-close request and temporary Super+Tab / Super+Shift+Tab window cycling in the Labwc test config.
+- [x] Add guarded Super+C normal-close request and temporary Alt+Tab / Alt+Shift+Tab window cycling in the nested Labwc test config.
 - [ ] Implement short Super press to return to HOME, sustained Super press for the quick menu, and the final Switch-like app switcher.
 - [ ] Implement the integrated quick menu and settings shell.
 - [ ] Integrate Linux system services and prepare a safely selectable session.
