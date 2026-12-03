@@ -8,8 +8,8 @@
   </keyboard>
 
   <windowRules>
-    <!-- Only the Switch Linux HOME window starts fullscreen. -->
-    <windowRule title="Switch Linux — HOME">
+    <!-- Switch Linux shows one application at a time, always fullscreen. -->
+    <windowRule identifier="*">
       <action name="ToggleFullscreen" />
     </windowRule>
   </windowRules>
