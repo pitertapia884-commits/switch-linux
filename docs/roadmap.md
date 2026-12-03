@@ -15,11 +15,11 @@ This roadmap is ordered by dependencies. A milestone is complete only after its 
 
 ## Milestone 1 — HOME shell
 
-- Replace demo tiles with a model of installed desktop applications.
-- Read valid desktop-entry metadata from system and user application directories.
+- [x] Replace demo tiles with a C++ model that discovers graphical applications from XDG desktop-entry directories.
+- [x] Read application names and icon metadata from system and user desktop-entry directories; filter hidden and non-application entries.
 - Add favorites, ordering, and hide/show preferences without uninstalling software.
-- Launch selected applications through their desktop-entry launch definitions.
-- Add robust empty-state and launch-failure behavior.
+- [x] Launch selected applications through GIO's desktop-entry launcher.
+- [x] Add an empty state and launch-failure feedback in the HOME prototype.
 
 **Exit criteria:** HOME can display and launch installed applications without changing their files or package state.
 
