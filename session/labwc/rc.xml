@@ -10,7 +10,7 @@
   <windowRules>
     <!-- Normal application windows are presented fullscreen in this test session. -->
     <windowRule identifier="*" type="normal">
-      <action name="SetFullscreen" />
+      <action name="ToggleFullscreen" />
     </windowRule>
   </windowRules>
 
