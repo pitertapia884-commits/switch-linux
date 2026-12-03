@@ -6,7 +6,6 @@ import QtQuick.Window
 Window {
     id: root
     visible: true
-    visibility: Window.FullScreen
     title: "Switch Linux — HOME"
     color: palette.background
 
@@ -461,8 +460,5 @@ Window {
         font.pixelSize: 11
     }
 
-    Component.onCompleted: Qt.callLater(function() {
-        root.showFullScreen()
-        keyScope.forceActiveFocus()
-    })
+    Component.onCompleted: keyScope.forceActiveFocus()
 }
