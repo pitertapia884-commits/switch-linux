@@ -82,3 +82,6 @@ The prototype opens fullscreen. To close it, use the window manager's normal app
 The project does not include parental controls, NFC/amiibo emulation, or unrelated desktop conveniences. It must not overwrite Niri, Noctalia, or their configuration during development.
 
 See [Architecture](docs/architecture.md) and [Roadmap](docs/roadmap.md) for implementation boundaries and next steps.
+
+
+HOME filters: Todo, Aplicaciones y Juegos. Game detection currently relies on the `Game` category in each `.desktop` entry; a separate user-selected games folder remains a later milestone.
