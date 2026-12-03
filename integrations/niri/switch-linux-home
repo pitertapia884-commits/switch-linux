@@ -1,0 +1,36 @@
+#!/bin/sh
+set -eu
+
+# Bring the existing Switch Linux HOME window forward instead of spawning duplicates.
+if command -v niri >/dev/null 2>&1 && command -v python3 >/dev/null 2>&1; then
+    window_id="$(
+        niri msg --json windows 2>/dev/null |
+        python3 -c '
+import json, sys
+try:
+    windows = json.load(sys.stdin)
+except Exception:
+    raise SystemExit(0)
+for window in windows:
+    if window.get("title") == "Switch Linux — HOME":
+        print(window.get("id", ""))
+        break
+' 2>/dev/null || true
+    )"
+
+    if [ -n "$window_id" ]; then
+        niri msg action focus-window --id "$window_id"
+        exit 0
+    fi
+fi
+
+if command -v switch-linux >/dev/null 2>&1; then
+    exec switch-linux
+fi
+
+if [ -x "$HOME/switch-linux/build/switch-linux" ]; then
+    exec "$HOME/switch-linux/build/switch-linux"
+fi
+
+printf '%s\n' "No se encontró Switch Linux. Compila el proyecto o instala el ejecutable." >&2
+exit 1
