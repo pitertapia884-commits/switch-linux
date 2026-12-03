@@ -33,7 +33,7 @@ The shell is written in Qt 6 / QML with a small C++ application model. It includ
 - A lower system bar with profile and shell destinations.
 - Keyboard navigation with arrow keys, Enter to launch, and Escape.
 
-The HOME row now reads graphical applications from XDG desktop-entry files and launches them through GIO. Game-folder discovery, favorites, custom ordering, and session integration are still pending.
+The HOME row now reads graphical applications from XDG desktop-entry files and launches them through GIO. HOME also offers Todo, Aplicaciones, and Juegos filters; game classification currently uses the `Game` category in desktop entries. Game-folder discovery, favorites, custom ordering, and session integration are still pending.
 
 ## Build on Arch Linux
 
