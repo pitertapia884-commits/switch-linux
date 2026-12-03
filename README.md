@@ -20,20 +20,20 @@ A Linux shell inspired by the **classic Nintendo Switch (2017)** experience. The
 - [x] Initial architecture and development boundaries documented.
 - [x] First fullscreen HOME prototype created with responsive layout and keyboard navigation.
 - [ ] Build and runtime validation on the target Arch Linux machine.
-- [ ] Replace demo tiles with installed application discovery.
+- [x] Discover installed graphical applications from XDG desktop entries and launch them through GIO.
 - [ ] Add the Switch-like quick menu and settings shell.
 - [ ] Integrate Linux services and session management.
 
 ## Prototype: HOME
 
-The first prototype is written in Qt 6 / QML. It includes:
+The shell is written in Qt 6 / QML with a small C++ application model. It includes:
 - Switch-inspired light and azabache-dark themes.
-- A horizontally navigable software row with centered selection and animated scrolling.
+- A horizontally navigable software row with centered selection, animated scrolling, and detected application icons.
 - A responsive fullscreen layout.
 - A lower system bar with profile and shell destinations.
-- Keyboard navigation with arrow keys, Enter, and Escape.
+- Keyboard navigation with arrow keys, Enter to launch, and Escape.
 
-The tiles are placeholders for layout testing; they do not launch applications yet.
+The HOME row now reads graphical applications from XDG desktop-entry files and launches them through GIO. Game-folder discovery, favorites, custom ordering, and session integration are still pending.
 
 ## Build on Arch Linux
 
@@ -68,6 +68,10 @@ The prototype opens fullscreen. To close it, use the window manager's normal app
 ├── qml/
 │   └── Main.qml
 ├── src/
+│   ├── ApplicationModel.cpp
+│   ├── ApplicationModel.h
+│   ├── AppIconProvider.cpp
+│   ├── AppIconProvider.h
 │   └── main.cpp
 ├── CMakeLists.txt
 └── README.md
