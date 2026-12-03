@@ -24,16 +24,6 @@ Window {
         readonly property color outline: root.darkTheme ? "#565656" : "#c9c9c9"
     }
 
-    // Solo contenido de demostración. La detección real de aplicaciones llegará después.
-    ListModel {
-        id: softwareModel
-        ListElement { title: "Programa de ejemplo"; symbol: "▦"; tint: "#596b78" }
-        ListElement { title: "Programa de ejemplo"; symbol: "◇"; tint: "#8b5662" }
-        ListElement { title: "Programa de ejemplo"; symbol: "♫"; tint: "#55777d" }
-        ListElement { title: "Programa de ejemplo"; symbol: "▧"; tint: "#8a795e" }
-        ListElement { title: "Programa de ejemplo"; symbol: "✦"; tint: "#68618a" }
-    }
-
     ListModel {
         id: systemModel
         ListElement { title: "Nintendo Switch Online"; symbol: "●"; tint: "#e52b45" }
@@ -46,7 +36,8 @@ Window {
     }
 
     function moveSoftware(delta) {
-        selectedIndex = Math.max(0, Math.min(softwareModel.count - 1, selectedIndex + delta))
+        if (applicationsModel.count === 0) return
+        selectedIndex = Math.max(0, Math.min(applicationsModel.count - 1, selectedIndex + delta))
         selectedSystemIndex = -1
     }
 
@@ -59,7 +50,7 @@ Window {
         if (selectedSystemIndex >= 0)
             statusText.text = systemModel.get(selectedSystemIndex).title + " — pendiente de integración"
         else
-            statusText.text = "Detección y apertura de programas: siguiente etapa"
+            if (applicationsModel.count === 0) { statusText.text = "No se encontraron aplicaciones gráficas" } else { const opened = applicationsModel.launch(selectedIndex); statusText.text = opened ? "Abriendo " + applicationsModel.nameAt(selectedIndex) : "No se pudo abrir " + applicationsModel.nameAt(selectedIndex) }
     }
 
     FocusScope {
@@ -162,7 +153,7 @@ Window {
         anchors.leftMargin: Math.max(30, root.width * 0.045)
         anchors.top: topBar.bottom
         anchors.topMargin: root.height * 0.045
-        text: softwareModel.get(selectedIndex).title
+        text: applicationsModel.count > 0 ? applicationsModel.nameAt(selectedIndex) : "Sin programas instalados"
         color: palette.accent
         font.pixelSize: Math.max(18, Math.min(24, root.width * 0.018))
         font.weight: Font.Medium
@@ -191,12 +182,11 @@ Window {
             }
 
             Repeater {
-                model: softwareModel
+                model: applicationsModel
                 delegate: Item {
                     required property int index
-                    required property string title
-                    required property string symbol
-                    required property string tint
+                    required property string name
+                    required property string iconName
                     width: softwareRow.tileSize + 10
                     height: softwareViewport.height
 
@@ -207,7 +197,7 @@ Window {
                         width: softwareRow.tileSize
                         height: softwareRow.tileSize
                         radius: 5
-                        color: tint
+                        color: root.darkTheme ? "#353535" : "#d8d8d8"
                         border.width: root.selectedIndex === index ? 4 : 1
                         border.color: root.selectedIndex === index ? palette.accent : palette.outline
                         scale: root.selectedIndex === index ? 1 : 0.94
@@ -216,11 +206,14 @@ Window {
                             NumberAnimation { duration: 180; easing.type: Easing.OutCubic }
                         }
 
-                        Text {
+                        Image {
                             anchors.centerIn: parent
-                            text: symbol
-                            color: "#ffffff"
-                            font.pixelSize: parent.width * 0.38
+                            width: parent.width * 0.72
+                            height: parent.height * 0.72
+                            source: "image://appicon/" + encodeURIComponent(iconName)
+                            fillMode: Image.PreserveAspectFit
+                            smooth: true
+                            asynchronous: true
                         }
 
                         Rectangle {
