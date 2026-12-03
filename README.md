@@ -9,7 +9,7 @@ A Linux desktop environment inspired by the **classic Nintendo Switch (2017)** e
 - Reproduce the classic Switch experience; do not turn this into a conventional desktop environment.
 - Fullscreen interface, one foreground application at a time, with background apps managed carefully.
 - Keyboard-first during initial development. Arrow keys navigate, Enter confirms, Escape goes back.
-- Super is intended to act as HOME; the global behavior will be implemented at session/compositor level.
+- Super is the HOME control: short press returns to HOME; sustained press opens the quick menu.
 - Keep the existing Arch Linux installation and Niri/Noctalia configuration untouched.
 - Develop incrementally and test in a separate session before considering daily use.
 - Keep resource use modest for PCs with limited RAM.
@@ -20,9 +20,9 @@ A Linux desktop environment inspired by the **classic Nintendo Switch (2017)** e
 - [x] User confirmed the HOME prototype and filters work on Arch.
 - [x] Added a reversible Labwc-based Wayland session test, with configuration stored inside this repository.
 - [ ] User validation of the nested independent-session test.
-- [x] Add guarded Super+C normal-close request and temporary Alt+Tab / Alt+Shift+Tab window cycling in the nested Labwc test config.
-- [ ] Implement short Super press to return to HOME, sustained Super press for the quick menu, and the final Switch-like app switcher.
-- [ ] Implement the integrated quick menu and settings shell.
+- [x] Add guarded Super+C normal-close request in the nested Labwc test config.
+- [ ] Implement the agreed short/long Super behavior and the integrated quick menu.
+- [ ] Implement the final Switch-like app switcher.
 - [ ] Integrate Linux system services and prepare a safely selectable session.
 
 ## HOME prototype
@@ -61,7 +61,9 @@ sh scripts/run-session
 
 This should open a separate Labwc session window. HOME and applications launched from it should be managed by Labwc rather than Niri. Normal application windows are requested fullscreen. Exit the test session with Ctrl+Alt+Shift+Escape.
 
-This is a development test only. It does not yet provide the HOME return flow, app switcher, quick menu, or final application lifecycle. Do not register it as the login session or replace the current desktop.
+The agreed controls are Super (short press for HOME, sustained press for the quick menu) and Super+C (normal app-close request). The short/long Super behavior and quick-menu integration are not implemented yet. No Alt+Tab or Super+Tab substitute is part of the product controls.
+
+This is a development test only. Do not register it as the login session or replace the current desktop.
 
 ## Build on Arch Linux
 
