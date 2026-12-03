@@ -74,3 +74,6 @@ This roadmap is ordered by dependencies. A milestone is complete only after its 
 ## Working rule
 
 Prefer small, reviewable commits. Each milestone should include build/run instructions and manual acceptance checks. Do not mark a feature complete merely because its UI exists; system behavior must be implemented and tested.
+
+
+- [x] Add HOME filters for all detected entries, applications only, and games only (games identified through the `Game` desktop-entry category).
