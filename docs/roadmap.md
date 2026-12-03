@@ -36,8 +36,11 @@ A milestone is complete only after its acceptance checks pass on the target Arch
 - [ ] Start Switch Linux shell as the session's desktop shell.
 - [ ] Launch native Wayland and XWayland applications as managed fullscreen foreground apps.
 - [ ] Return to HOME without closing the previous app.
+- [x] Add a guarded Super+C normal-close request in the Labwc test config (HOME is protected).
+- [x] Add temporary Super+Tab / Super+Shift+Tab window cycling through Labwc's built-in switcher.
+- [ ] Replace the temporary window switcher with the custom Switch-like app switcher.
 - [ ] Add a fullscreen Switch-like app switcher and restore app focus/state where supported.
-- [ ] Implement HOME and quick-menu input handling at session level.
+- [ ] Implement short Super press to return to HOME and sustained Super press to open the quick menu; this needs session-level press/hold detection and Wayland focus coordination.
 - [ ] Validate behavior with representative Wayland and XWayland applications.
 
 **Exit criteria:** Switch Linux operates as an independent desktop environment, not as a launcher running inside another desktop.
