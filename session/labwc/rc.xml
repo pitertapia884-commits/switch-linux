@@ -18,11 +18,11 @@
       </action>
     </keybind>
 
-    <!-- Temporary compositor-provided app switcher; replace with the Switch UI later. -->
-    <keybind key="W-Tab">
+    <!-- Alt avoids the host Niri compositor intercepting Super+Tab in nested tests. -->
+    <keybind key="A-Tab">
       <action name="NextWindow" />
     </keybind>
-    <keybind key="W-S-Tab">
+    <keybind key="A-S-Tab">
       <action name="PreviousWindow" />
     </keybind>
   </keyboard>
